@@ -1,9 +1,12 @@
-
 // ==========================================
 // MORCOS & ELARIA WEDDING
 // FEBRUARY 27, 2027 - 6:00 PM EGYPT TIME
 // ==========================================
 
+// IMPORTANT:
+// After deploying the Google Apps Script web app, paste its URL below.
+// It must be the URL ending in /exec.
+const APPS_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
 
 // ==========================================
 // ENVELOPE OPENING
@@ -11,215 +14,121 @@
 
 const intro = document.getElementById("intro");
 const envelopeScene = document.getElementById("envelopeScene");
-
 const openButton = document.getElementById("openInvitation");
 const skipButton = document.getElementById("skipIntro");
-
 const mainContent = document.getElementById("mainContent");
 
 let invitationOpened = false;
 let autoOpenTimer;
 
-
-// OPEN INVITATION
-
-function openInvitation() {
-
+function revealMainWebsite() {
     if (invitationOpened) return;
-
     invitationOpened = true;
-
     clearTimeout(autoOpenTimer);
 
-    envelopeScene.classList.add("opening");
+    if (envelopeScene) envelopeScene.classList.add("opening");
+    if (openButton) openButton.classList.add("button-hidden");
+    if (skipButton) skipButton.classList.add("button-hidden");
 
-    openButton.classList.add("button-hidden");
-    skipButton.classList.add("button-hidden");
-
-    document.querySelector(".auto-open-text")
-        .classList.add("button-hidden");
-
-    // Show main website after envelope animation
+    const autoText = document.querySelector(".auto-open-text");
+    if (autoText) autoText.classList.add("button-hidden");
 
     setTimeout(() => {
-
         intro.classList.add("intro-hidden");
         mainContent.classList.add("main-visible");
-
     }, 3500);
 
-    // Remove intro completely
-
     setTimeout(() => {
-
         intro.style.display = "none";
-
     }, 5000);
-
 }
 
+openButton?.addEventListener("click", revealMainWebsite);
 
-// MANUAL OPENING
-
-openButton.addEventListener("click", openInvitation);
-
-
-// SKIP INTRO
-
-skipButton.addEventListener("click", () => {
-
+skipButton?.addEventListener("click", () => {
     if (invitationOpened) return;
-
     invitationOpened = true;
-
     clearTimeout(autoOpenTimer);
-
     intro.classList.add("intro-hidden");
     mainContent.classList.add("main-visible");
-
     setTimeout(() => {
-
         intro.style.display = "none";
-
     }, 1400);
-
 });
 
-
-// AUTOMATIC OPENING AFTER 10 SECONDS
-
-autoOpenTimer = setTimeout(() => {
-
-    openInvitation();
-
-}, 10000);
-
+autoOpenTimer = setTimeout(revealMainWebsite, 10000);
 
 // ==========================================
-// COUNTDOWN
-// EGYPT TIME: UTC+02:00
+// COUNTDOWN - EGYPT TIME UTC+02:00
 // ==========================================
 
-const weddingDate = new Date(
-    "2027-02-27T18:00:00+02:00"
-).getTime();
-
+const weddingDate = new Date("2027-02-27T18:00:00+02:00").getTime();
+const countdownEl = document.getElementById("countdown");
 
 function updateCountdown() {
-
-    const now = Date.now();
-
-    const distance = weddingDate - now;
-
-    const countdownEl = document.getElementById("countdown");
-
     if (!countdownEl) return;
 
+    const distance = weddingDate - Date.now();
 
     if (distance <= 0) {
-
-        countdownEl.innerHTML =
-            "❤️ Today is our special day! ❤️";
-
+        countdownEl.textContent = "❤️ Today is our special day! ❤️";
         return;
-
     }
 
-
-    const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-    );
-
-    const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) /
-        (1000 * 60 * 60)
-    );
-
-    const minutes = Math.floor(
-        (distance % (1000 * 60 * 60)) /
-        (1000 * 60)
-    );
-
-    const seconds = Math.floor(
-        (distance % (1000 * 60)) / 1000
-    );
-
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance % 86400000) / 3600000);
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
 
     countdownEl.innerHTML = `
-
-        <div class="time-unit">
-            <strong>${days}</strong>
-            <span>Days</span>
-        </div>
-
-        <div class="time-unit">
-            <strong>${hours}</strong>
-            <span>Hours</span>
-        </div>
-
-        <div class="time-unit">
-            <strong>${minutes}</strong>
-            <span>Minutes</span>
-        </div>
-
-        <div class="time-unit">
-            <strong>${seconds}</strong>
-            <span>Seconds</span>
-        </div>
-
+        <div class="time-unit"><strong>${days}</strong><span>Days</span></div>
+        <div class="time-unit"><strong>${hours}</strong><span>Hours</span></div>
+        <div class="time-unit"><strong>${minutes}</strong><span>Minutes</span></div>
+        <div class="time-unit"><strong>${seconds}</strong><span>Seconds</span></div>
     `;
-
 }
-
-
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
 
+// ==========================================
+// QR CODE POPUP
+// ==========================================
 
-// ==========================================
-// QR CODE
-// ==========================================
+const qrPopup = document.getElementById("qr-popup");
 
 function openQR() {
-
-    document.getElementById("qr-popup").style.display = "flex";
-
+    if (qrPopup) qrPopup.style.display = "flex";
 }
-
-
 function closeQR() {
-
-    document.getElementById("qr-popup").style.display = "none";
-
+    if (qrPopup) qrPopup.style.display = "none";
 }
 
+document.getElementById("openQrButton")?.addEventListener("click", openQR);
+document.getElementById("closeQrButton")?.addEventListener("click", closeQR);
 
-// CLOSE QR BY CLICKING OUTSIDE
-
-document.getElementById("qr-popup").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-
-            closeQR();
-
-        }
-
-    }
-);
-
-
-// CLOSE QR WITH ESC KEY
-
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-
-        closeQR();
-
-    }
-
+qrPopup?.addEventListener("click", (event) => {
+    if (event.target === qrPopup) closeQR();
 });
 
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeQR();
+});
+
+// ==========================================
+// GOOGLE DRIVE GUEST FORM EMBED
+// ==========================================
+
+const guestFrame = document.getElementById("guestUploadFrame");
+const setupNotice = document.getElementById("uploadSetupNotice");
+
+if (
+    APPS_SCRIPT_URL &&
+    APPS_SCRIPT_URL.startsWith("https://script.google.com/") &&
+    APPS_SCRIPT_URL.endsWith("/exec")
+) {
+    guestFrame.src = APPS_SCRIPT_URL;
+    guestFrame.hidden = false;
+    setupNotice.hidden = true;
+} else {
+    setupNotice.hidden = false;
+}
