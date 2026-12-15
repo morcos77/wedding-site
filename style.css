@@ -99,6 +99,13 @@ button {
    INTRO DECORATIONS
 ========================================== */
 
+.intro-decorations {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
 .intro-decorations img {
     position: absolute;
     pointer-events: none;
@@ -495,7 +502,7 @@ button {
     pointer-events: none;
     overflow: hidden;
 
-    z-index: 50;
+    z-index: 3;
     isolation: isolate;
 }
 
@@ -697,11 +704,7 @@ button {
     position: relative;
     width: 100%;
     min-height: 500px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+    display: grid;
     overflow: hidden;
     isolation: isolate;
     background: #eee2f2;
@@ -709,41 +712,34 @@ button {
 
 .hero-bg {
     display: block;
-    position: relative;
-
+    grid-area: 1 / 1;
     width: 100%;
     height: auto;
-    max-height: 100vh;
-
+    max-height: none;
     object-fit: contain;
     object-position: center;
-
-    z-index: -2;
+    z-index: 0;
 }
 
 .hero-overlay {
-    position: absolute;
-    inset: 0;
-
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 1;
     background: linear-gradient(
         rgba(255,255,255,0.15),
         rgba(255,245,255,0.55)
     );
-
-    z-index: -1;
 }
 
 .hero-content {
-    position: absolute;
-    inset: 0;
-
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     padding: 25px 15px;
-    z-index: 2;
 }
 
 .welcome-text {
@@ -1373,4 +1369,56 @@ textarea.input-field {
         scroll-behavior: auto !important;
     }
 
+}
+
+/* ==========================================
+   GUEST UPLOAD AREA
+========================================== */
+
+.upload-card .upload-intro {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #806d8b;
+}
+
+.setup-notice {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px dashed #c9acd6;
+    border-radius: 16px;
+    color: #806d8b;
+    background: #fcf7ff;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.guest-upload-frame {
+    display: block;
+    width: 100%;
+    min-height: 760px;
+    border: 0;
+    border-radius: 18px;
+    margin-top: 18px;
+    background: #fff;
+}
+
+.guest-upload-frame[hidden],
+.setup-notice[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .guest-upload-frame {
+        min-height: 900px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flying,
+    .intro-flower,
+    .intro-butterfly,
+    .envelope,
+    .intro-glow {
+        animation: none !important;
+    }
 }
