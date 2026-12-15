@@ -1,13 +1,14 @@
 
 // ==========================================
-// WEDDING DATE - FEBRUARY 27, 2027 AT 6 PM
+// WEDDING DATE
+// FEBRUARY 27, 2027 - 6:00 PM
 // ==========================================
 
 const weddingDate = new Date(2027, 1, 27, 18, 0, 0).getTime();
 
 
 // ==========================================
-// INTRO AND ENVELOPE
+// INTRO ENVELOPE
 // ==========================================
 
 const intro = document.getElementById("intro");
@@ -22,7 +23,7 @@ let invitationOpened = false;
 let autoOpenTimer;
 
 
-// Open the invitation
+// OPEN INVITATION
 
 function openInvitation() {
 
@@ -30,18 +31,16 @@ function openInvitation() {
 
     invitationOpened = true;
 
-    // Cancel automatic opening if the guest clicks manually
     clearTimeout(autoOpenTimer);
 
-    // Start envelope animation
     envelopeScene.classList.add("opening");
 
     openButton.classList.add("button-hidden");
     skipButton.classList.add("button-hidden");
 
-    document.querySelector(".auto-open-text").classList.add("button-hidden");
+    document.querySelector(".auto-open-text")
+        .classList.add("button-hidden");
 
-    // Show main website after the letter animation
     setTimeout(() => {
 
         intro.classList.add("intro-hidden");
@@ -49,7 +48,6 @@ function openInvitation() {
 
     }, 4200);
 
-    // Completely remove intro
     setTimeout(() => {
 
         intro.style.display = "none";
@@ -59,12 +57,12 @@ function openInvitation() {
 }
 
 
-// Manual opening
+// MANUAL OPENING
 
 openButton.addEventListener("click", openInvitation);
 
 
-// Skip animation
+// SKIP ANIMATION
 
 skipButton.addEventListener("click", () => {
 
@@ -78,22 +76,18 @@ skipButton.addEventListener("click", () => {
     mainContent.classList.add("main-visible");
 
     setTimeout(() => {
-
         intro.style.display = "none";
-
     }, 1300);
 
 });
 
 
-// Automatic opening after 10 seconds
+// AUTOMATIC OPENING AFTER 10 SECONDS
 
 window.addEventListener("load", () => {
 
     autoOpenTimer = setTimeout(() => {
-
         openInvitation();
-
     }, 10000);
 
 });
@@ -183,7 +177,7 @@ function closeQR() {
 }
 
 
-// Close by clicking outside
+// CLOSE QR BY CLICKING OUTSIDE
 
 document.getElementById("qr-popup").addEventListener("click", function(event) {
 
@@ -194,7 +188,7 @@ document.getElementById("qr-popup").addEventListener("click", function(event) {
 });
 
 
-// Close using ESC
+// CLOSE QR WITH ESC KEY
 
 document.addEventListener("keydown", function(event) {
 
