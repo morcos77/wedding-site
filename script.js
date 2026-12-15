@@ -6,7 +6,7 @@
 // IMPORTANT:
 // After deploying the Google Apps Script web app, paste its URL below.
 // It must be the URL ending in /exec.
-const APPS_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const APPS_SCRIPT_URL = "https://script.google.com/d/1Cljrk8bZLfVUsL70b3yj8GFtdFa-v1Oq8nTeTLso-8VZea5zw5cLobYF/edit?usp=sharing";
 
 // ==========================================
 // ENVELOPE OPENING
