@@ -22,7 +22,7 @@ body {
 
 button {
     font-family: inherit;
-    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
 }
 
 
@@ -41,7 +41,12 @@ button {
 
     overflow: hidden;
 
-    background: radial-gradient(circle, #fff 0%, #faf0ff 55%, #e7d5f1 100%);
+    background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        #faf0ff 55%,
+        #e7d5f1 100%
+    );
 
     transition: opacity 1.3s ease, visibility 1.3s ease;
 }
@@ -67,6 +72,7 @@ button {
         transform: scale(0.75);
         opacity: 0.4;
     }
+
     to {
         transform: scale(1.2);
         opacity: 1;
@@ -86,12 +92,11 @@ button {
     font-weight: bold;
     letter-spacing: 5px;
     margin-bottom: 25px;
-    animation: fadeDown 1.5s ease both;
 }
 
 
 /* ==========================================
-   INTRO FLOWERS AND BUTTERFLIES
+   INTRO DECORATIONS
 ========================================== */
 
 .intro-decorations img {
@@ -121,6 +126,7 @@ button {
     0%, 100% {
         transform: translateY(0) rotate(-5deg);
     }
+
     50% {
         transform: translateY(-20px) rotate(5deg);
     }
@@ -153,12 +159,15 @@ button {
     0%, 100% {
         transform: translate(0, 0) rotate(-10deg);
     }
+
     25% {
         transform: translate(25px, -20px) rotate(10deg);
     }
+
     50% {
         transform: translate(45px, 10px) rotate(-5deg);
     }
+
     75% {
         transform: translate(15px, 25px) rotate(12deg);
     }
@@ -183,10 +192,12 @@ button {
         opacity: 0;
         transform: translateY(100px) scale(0.5);
     }
+
     70% {
         opacity: 1;
         transform: translateY(-15px) scale(1.08);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -218,6 +229,7 @@ button {
     0%, 100% {
         transform: translateY(0) rotate(-1deg);
     }
+
     50% {
         transform: translateY(-13px) rotate(1deg);
     }
@@ -232,9 +244,6 @@ button {
     z-index: 1;
 }
 
-
-/* LETTER */
-
 .letter {
     position: absolute;
     width: 86%;
@@ -246,7 +255,9 @@ button {
     border-radius: 8px;
     z-index: 2;
 
-    transition: transform 2s cubic-bezier(0.2,0.8,0.2,1), height 2s ease;
+    transition:
+        transform 2s cubic-bezier(0.2,0.8,0.2,1),
+        height 2s ease;
 }
 
 .letter-content {
@@ -282,14 +293,17 @@ button {
     margin: 8px auto;
 }
 
-
-/* ENVELOPE FRONT */
-
 .envelope-front {
     position: absolute;
     inset: 0;
     background: linear-gradient(135deg,#ead6f0,#d7bce6);
-    clip-path: polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);
+    clip-path: polygon(
+        0 0,
+        50% 62%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
     border-radius: 10px;
     z-index: 3;
 }
@@ -330,13 +344,13 @@ button {
     from {
         box-shadow: 0 0 8px #f4a8c3;
     }
+
     to {
         box-shadow: 0 0 30px #f08bb4;
     }
 }
 
-
-/* ENVELOPE OPENING */
+/* OPENING ANIMATION */
 
 .envelope-scene.opening .envelope {
     animation: envelopeOpenMotion 1.5s ease forwards;
@@ -346,9 +360,11 @@ button {
     0% {
         transform: translateY(0) scale(1);
     }
+
     40% {
         transform: translateY(15px) scale(1.04);
     }
+
     100% {
         transform: translateY(20px) scale(1);
     }
@@ -371,14 +387,15 @@ button {
 }
 
 
-/* INTRO TEXT */
+/* ==========================================
+   INTRO TEXT AND BUTTONS
+========================================== */
 
 .intro-names {
     font-family: Georgia,serif;
     font-size: clamp(25px,4vw,36px);
     color: #806191;
     margin: 10px 0;
-    animation: fadeUp 1.5s ease both;
 }
 
 .intro-names span {
@@ -400,7 +417,6 @@ button {
     background: linear-gradient(135deg,#ad82c2,#e18bab);
     font-size: 16px;
     font-weight: bold;
-    cursor: pointer;
     box-shadow: 0 8px 25px rgba(160,100,180,0.3);
     animation: buttonPulse 2s infinite;
 }
@@ -422,7 +438,6 @@ button {
     background: transparent;
     color: #a58bb1;
     text-decoration: underline;
-    cursor: pointer;
     font-size: 13px;
 }
 
@@ -432,49 +447,24 @@ button {
     transition: opacity 0.5s;
 }
 
-
-/* ==========================================
-   GENERAL ANIMATIONS
-========================================== */
-
 @keyframes buttonPulse {
     0%,100% {
         box-shadow: 0 5px 15px rgba(160,100,180,0.3);
     }
+
     50% {
         box-shadow: 0 5px 35px rgba(220,130,180,0.7);
     }
 }
 
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeDown {
-    from {
-        opacity: 0;
-        transform: translateY(-25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 
 /* ==========================================
-   MAIN CONTENT
+   MAIN WEBSITE
 ========================================== */
 
 .main-content {
     position: relative;
+    width: 100%;
     opacity: 0;
     visibility: hidden;
     transition: opacity 1.5s ease, visibility 1.5s ease;
@@ -487,8 +477,13 @@ button {
 
 
 /* ==========================================
-   FLOWERS AND BUTTERFLIES OVER WHOLE PAGE
+   FLOATING DECORATIONS OVER ENTIRE WEBSITE
 ========================================== */
+
+/*
+   This layer is fixed to the browser viewport.
+   It remains visible when scrolling the entire page.
+*/
 
 .page-decorations {
     position: fixed;
@@ -496,9 +491,12 @@ button {
     width: 100%;
     height: 100vh;
     height: 100dvh;
+
     pointer-events: none;
     overflow: hidden;
-    z-index: 20;
+
+    z-index: 50;
+    isolation: isolate;
 }
 
 .flying {
@@ -507,225 +505,285 @@ button {
     object-fit: contain;
     pointer-events: none;
     user-select: none;
-    opacity: 0.75;
+    opacity: 0.82;
     will-change: transform;
 }
 
 
-/* FLOWERS */
+/* FLOWER ONE */
 
 .flower-one {
-    width: clamp(65px,9vw,115px);
-    top: 12%;
-    left: -140px;
-    animation: flowerFlightOne 24s linear infinite;
+    width: clamp(55px,8vw,105px);
+    top: 10%;
+    left: -130px;
+    animation: flyRightOne 22s linear infinite;
 }
+
+
+/* FLOWER TWO */
 
 .flower-two {
-    width: clamp(60px,8vw,100px);
-    top: 68%;
+    width: clamp(55px,8vw,100px);
+    top: 70%;
     right: -130px;
-    animation: flowerFlightTwo 28s linear infinite;
-    animation-delay: 5s;
+    animation: flyLeftOne 26s linear infinite;
+    animation-delay: 4s;
 }
 
 
-/* BUTTERFLIES */
+/* BUTTERFLY ONE */
 
 .butterfly-one {
-    width: clamp(45px,6vw,75px);
-    top: 25%;
+    width: clamp(38px,5vw,70px);
+    top: 28%;
     left: -100px;
-    animation: butterflyFlightOne 17s linear infinite;
+    animation: flyRightTwo 17s linear infinite;
     animation-delay: 2s;
 }
 
+
+/* BUTTERFLY TWO */
+
 .butterfly-two {
-    width: clamp(45px,6vw,80px);
-    top: 55%;
+    width: clamp(40px,5vw,75px);
+    top: 56%;
     right: -100px;
-    animation: butterflyFlightTwo 21s linear infinite;
+    animation: flyLeftTwo 20s linear infinite;
     animation-delay: 7s;
 }
 
+
+/* BUTTERFLY THREE */
+
 .butterfly-three {
-    width: clamp(40px,5vw,65px);
-    top: 82%;
+    width: clamp(38px,5vw,65px);
+    top: 85%;
     left: -100px;
-    animation: butterflyFlightThree 23s linear infinite;
+    animation: flyRightThree 24s linear infinite;
     animation-delay: 11s;
 }
 
 
-/* FLOWER ANIMATIONS */
+/* ==========================================
+   FLIGHT PATHS
+========================================== */
 
-@keyframes flowerFlightOne {
+@keyframes flyRightOne {
     0% {
-        transform: translate(0,0) rotate(0deg);
+        transform: translate3d(0,0,0) rotate(0deg);
     }
+
     25% {
-        transform: translate(30vw,12vh) rotate(80deg);
+        transform: translate3d(30vw,12vh,0) rotate(80deg);
     }
+
     50% {
-        transform: translate(60vw,-5vh) rotate(180deg);
+        transform: translate3d(60vw,-5vh,0) rotate(180deg);
     }
+
     75% {
-        transform: translate(100vw,12vh) rotate(260deg);
+        transform: translate3d(100vw,12vh,0) rotate(260deg);
     }
+
     100% {
-        transform: translate(120vw,-5vh) rotate(360deg);
+        transform: translate3d(120vw,-5vh,0) rotate(360deg);
     }
 }
 
-@keyframes flowerFlightTwo {
+@keyframes flyLeftOne {
     0% {
-        transform: translate(0,0) rotate(0deg);
+        transform: translate3d(0,0,0) rotate(0deg);
     }
+
     25% {
-        transform: translate(-25vw,-12vh) rotate(-80deg);
+        transform: translate3d(-25vw,-12vh,0) rotate(-80deg);
     }
+
     50% {
-        transform: translate(-60vw,5vh) rotate(-180deg);
+        transform: translate3d(-60vw,5vh,0) rotate(-180deg);
     }
+
     75% {
-        transform: translate(-100vw,-10vh) rotate(-270deg);
+        transform: translate3d(-100vw,-10vh,0) rotate(-270deg);
     }
+
     100% {
-        transform: translate(-120vw,0) rotate(-360deg);
+        transform: translate3d(-120vw,0,0) rotate(-360deg);
     }
 }
 
-
-/* BUTTERFLY ANIMATIONS */
-
-@keyframes butterflyFlightOne {
+@keyframes flyRightTwo {
     0% {
-        transform: translate(0,0) rotate(-10deg);
+        transform: translate3d(0,0,0) rotate(-10deg);
     }
+
     20% {
-        transform: translate(25vw,-8vh) rotate(10deg);
+        transform: translate3d(25vw,-8vh,0) rotate(10deg);
     }
+
     40% {
-        transform: translate(50vw,5vh) rotate(-10deg);
+        transform: translate3d(50vw,5vh,0) rotate(-10deg);
     }
+
     60% {
-        transform: translate(75vw,-10vh) rotate(10deg);
+        transform: translate3d(75vw,-10vh,0) rotate(10deg);
     }
+
     80% {
-        transform: translate(100vw,5vh) rotate(-5deg);
+        transform: translate3d(100vw,5vh,0) rotate(-5deg);
     }
+
     100% {
-        transform: translate(120vw,0) rotate(10deg);
+        transform: translate3d(120vw,0,0) rotate(10deg);
     }
 }
 
-@keyframes butterflyFlightTwo {
+@keyframes flyLeftTwo {
     0% {
-        transform: translate(0,0) rotate(10deg);
+        transform: translate3d(0,0,0) rotate(10deg);
     }
+
     25% {
-        transform: translate(-25vw,-10vh) rotate(-10deg);
+        transform: translate3d(-25vw,-10vh,0) rotate(-10deg);
     }
+
     50% {
-        transform: translate(-55vw,5vh) rotate(10deg);
+        transform: translate3d(-55vw,5vh,0) rotate(10deg);
     }
+
     75% {
-        transform: translate(-90vw,-8vh) rotate(-10deg);
+        transform: translate3d(-90vw,-8vh,0) rotate(-10deg);
     }
+
     100% {
-        transform: translate(-120vw,0) rotate(10deg);
+        transform: translate3d(-120vw,0,0) rotate(10deg);
     }
 }
 
-@keyframes butterflyFlightThree {
+@keyframes flyRightThree {
     0% {
-        transform: translate(0,0) rotate(0deg);
+        transform: translate3d(0,0,0) rotate(0deg);
     }
+
     25% {
-        transform: translate(25vw,-12vh) rotate(15deg);
+        transform: translate3d(25vw,-12vh,0) rotate(15deg);
     }
+
     50% {
-        transform: translate(55vw,-3vh) rotate(-15deg);
+        transform: translate3d(55vw,-3vh,0) rotate(-15deg);
     }
+
     75% {
-        transform: translate(85vw,-15vh) rotate(10deg);
+        transform: translate3d(85vw,-15vh,0) rotate(10deg);
     }
+
     100% {
-        transform: translate(120vw,0) rotate(0deg);
+        transform: translate3d(120vw,0,0) rotate(0deg);
     }
 }
 
 
 /* ==========================================
-   HERO
+   HERO / MAIN PHOTO
 ========================================== */
 
+/*
+   IMPORTANT:
+   The image keeps its original aspect ratio.
+   No forced height and no object-fit: cover.
+*/
+
 .hero {
-    min-height: 100vh;
-    min-height: 100svh;
     position: relative;
+    width: 100%;
+    min-height: 500px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     overflow: hidden;
     isolation: isolate;
+    background: #eee2f2;
 }
 
 .hero-bg {
-    position: absolute;
-    inset: 0;
+    display: block;
+    position: relative;
+
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-height: 100vh;
+
+    object-fit: contain;
     object-position: center;
+
     z-index: -2;
 }
 
 .hero-overlay {
     position: absolute;
     inset: 0;
+
     background: linear-gradient(
-        rgba(255,255,255,0.32),
-        rgba(255,245,255,0.68)
+        rgba(255,255,255,0.15),
+        rgba(255,245,255,0.55)
     );
+
     z-index: -1;
 }
 
 .hero-content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    padding: 35px 20px;
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px 15px;
+    z-index: 2;
 }
 
 .welcome-text {
     font-size: clamp(11px,1.5vw,15px);
     letter-spacing: 4px;
     font-weight: bold;
-    color: #8a70a0;
+    color: #725681;
+    text-shadow: 0 1px 5px white;
 }
+
+
+/* NAMES AND DATE IMAGE */
 
 .names-date-image {
     display: block;
-    width: min(520px,90%);
-    max-height: 300px;
+
+    width: min(520px,85%);
+    height: auto;
+    max-height: 260px;
+
     object-fit: contain;
-    margin: 20px auto;
-    filter: drop-shadow(0 5px 12px rgba(255,255,255,0.5));
-    animation: fadeUp 1.5s ease both;
+    object-position: center;
+
+    margin: 12px auto;
+
+    filter: drop-shadow(0 4px 10px rgba(255,255,255,0.7));
 }
 
 .hero-divider {
     color: #d982a6;
     font-size: 24px;
-    margin: 15px;
+    margin: 8px;
 }
 
 .countdown-title {
     font-size: 12px;
     letter-spacing: 3px;
     font-weight: bold;
-    color: #8a70a0;
+    color: #725681;
+    text-shadow: 0 1px 5px white;
 }
 
 
@@ -738,9 +796,12 @@ button {
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
-    padding: 18px;
-    background: rgba(255,255,255,0.9);
+
+    padding: 15px;
+
+    background: rgba(255,255,255,0.88);
     border-radius: 20px;
+
     box-shadow: 0 8px 25px rgba(90,50,100,0.1);
 }
 
@@ -766,12 +827,11 @@ button {
     background: linear-gradient(135deg,#8a70a0,#c18ebc);
     color: white;
     border: none;
-    padding: 15px 30px;
+    padding: 13px 28px;
     border-radius: 50px;
-    cursor: pointer;
     font-size: 16px;
     font-weight: bold;
-    margin-top: 20px;
+    margin-top: 15px;
     transition: transform 0.3s;
 }
 
@@ -787,18 +847,22 @@ button {
 .section {
     padding: 40px 15px;
     position: relative;
-    z-index: 3;
+    z-index: 2;
 }
 
 .card {
+    position: relative;
     background: rgba(255,255,255,0.97);
     padding: 40px;
+
     margin: 30px auto;
+
     max-width: 520px;
     width: 100%;
+
     border-radius: 35px;
+
     box-shadow: 0 10px 30px rgba(0,0,0,0.09);
-    animation: fadeUp 1s ease both;
 }
 
 .card h2 {
@@ -823,11 +887,19 @@ button {
 ========================================== */
 
 .arabic-invitation {
-    position: relative;
     overflow: hidden;
-    background: linear-gradient(145deg,#fffaff,#f6eafa,#fff);
+
+    background: linear-gradient(
+        145deg,
+        #fffaff,
+        #f6eafa,
+        #ffffff
+    );
+
     border: 1px solid #e8d4ed;
+
     padding: 45px 35px;
+
     box-shadow:
         0 15px 45px rgba(138,112,160,0.16),
         inset 0 0 25px rgba(220,190,235,0.15);
@@ -863,7 +935,9 @@ button {
 .arabic-invitation .arabic-prayer {
     color: #95648c;
     font-weight: bold;
+
     padding: 15px 5px;
+
     border-top: 1px solid #ead7ec;
     border-bottom: 1px solid #ead7ec;
 }
@@ -893,12 +967,16 @@ button {
 
 .map-link {
     display: inline-block;
+
     background: linear-gradient(135deg,#8a70a0,#bd91c6);
     color: white;
+
     text-decoration: none;
+
     padding: 13px 25px;
     border-radius: 30px;
     margin-top: 15px;
+
     font-weight: bold;
     transition: transform 0.3s;
 }
@@ -915,10 +993,13 @@ button {
 .input-field {
     width: 100%;
     max-width: 100%;
+
     padding: 15px;
     margin: 10px 0;
+
     border-radius: 15px;
     border: 1px solid #ddd;
+
     font-family: inherit;
     font-size: 15px;
 }
@@ -931,10 +1012,11 @@ textarea.input-field {
 .submit-btn {
     background: #8a70a0;
     color: white;
+
     border: none;
     padding: 12px 25px;
+
     border-radius: 20px;
-    cursor: pointer;
     font-weight: bold;
 }
 
@@ -945,22 +1027,31 @@ textarea.input-field {
 
 .qr-popup {
     display: none;
+
     position: fixed;
     inset: 0;
+
     background: rgba(40,20,50,0.85);
+
     z-index: 9999;
+
     justify-content: center;
     align-items: center;
+
     padding: 20px;
 }
 
 .qr-content {
     background: white;
+
     padding: 30px;
     border-radius: 30px;
+
     text-align: center;
+
     width: 100%;
     max-width: 380px;
+
     animation: qrEntrance 0.4s ease;
 }
 
@@ -969,6 +1060,7 @@ textarea.input-field {
         opacity: 0;
         transform: scale(0.7);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -981,20 +1073,25 @@ textarea.input-field {
 
 .qr-content img {
     display: block;
+
     width: 100%;
     max-width: 250px;
     height: auto;
+
     margin: 15px auto;
 }
 
 .close-btn {
     background: #ff4d4d;
     color: white;
+
     border: none;
+
     padding: 12px 30px;
     border-radius: 50px;
-    cursor: pointer;
+
     font-weight: bold;
+
     margin-top: 15px;
     width: 100%;
 }
@@ -1005,7 +1102,11 @@ textarea.input-field {
 ========================================== */
 
 .footer {
+    position: relative;
+    z-index: 2;
+
     padding: 30px 15px;
+
     background: #f0e5f5;
     color: #8a70a0;
 }
@@ -1027,11 +1128,12 @@ textarea.input-field {
 @media (min-width:601px) and (max-width:1024px) {
 
     .hero {
-        min-height: 850px;
+        min-height: 500px;
     }
 
     .names-date-image {
-        width: min(480px,85%);
+        width: min(450px,80%);
+        max-height: 220px;
     }
 
     .card {
@@ -1092,48 +1194,74 @@ textarea.input-field {
         right: -15px;
     }
 
+
+    /* MAIN PHOTO ON MOBILE */
+
     .hero {
-        min-height: 100svh;
-        min-height: 750px;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .hero-bg {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
     }
 
     .hero-content {
-        padding: 25px 12px;
+        padding: 12px 8px;
     }
 
     .welcome-text {
-        font-size: 11px;
-        letter-spacing: 2px;
+        font-size: 9px;
+        letter-spacing: 1.5px;
     }
 
     .names-date-image {
         width: 95%;
-        max-height: 220px;
-        margin: 15px auto;
+        max-height: 125px;
+        margin: 5px auto;
+    }
+
+    .hero-divider {
+        font-size: 17px;
+        margin: 2px;
     }
 
     .countdown-title {
-        font-size: 10px;
-        letter-spacing: 1.5px;
+        font-size: 8px;
+        letter-spacing: 1px;
+        margin: 3px 0;
     }
 
     .countdown {
-        gap: 7px;
-        padding: 12px;
-        max-width: 100%;
+        gap: 5px;
+        padding: 7px;
+        border-radius: 12px;
     }
 
     .time-unit {
-        min-width: 55px;
+        min-width: 43px;
+        gap: 2px;
     }
 
     .time-unit strong {
-        font-size: 22px;
+        font-size: 17px;
     }
 
     .time-unit span {
-        font-size: 9px;
+        font-size: 8px;
     }
+
+    .qr-button {
+        padding: 9px 18px;
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+
+    /* CARDS */
 
     .section {
         padding: 25px 12px;
@@ -1157,29 +1285,35 @@ textarea.input-field {
         font-size: 18px;
     }
 
+
+    /* FLYING DECORATIONS */
+
     .flying {
-        opacity: 0.65;
+        opacity: 0.7;
     }
 
     .flower-one {
-        width: 65px;
+        width: 55px;
     }
 
     .flower-two {
-        width: 60px;
+        width: 52px;
     }
 
     .butterfly-one {
-        width: 42px;
+        width: 36px;
     }
 
     .butterfly-two {
-        width: 45px;
+        width: 39px;
     }
 
     .butterfly-three {
-        width: 38px;
+        width: 34px;
     }
+
+
+    /* QR */
 
     .qr-content {
         padding: 22px;
@@ -1188,7 +1322,9 @@ textarea.input-field {
 }
 
 
-/* SMALL MOBILE */
+/* ==========================================
+   SMALL MOBILE
+========================================== */
 
 @media (max-width:380px) {
 
@@ -1206,34 +1342,34 @@ textarea.input-field {
         font-size: 13px;
     }
 
-    .hero {
-        min-height: 700px;
-    }
-
     .names-date-image {
-        width: 100%;
+        width: 96%;
     }
 
     .time-unit {
-        min-width: 48px;
+        min-width: 38px;
     }
 
     .time-unit strong {
-        font-size: 19px;
+        font-size: 15px;
+    }
+
+    .hero-content {
+        padding: 7px 4px;
     }
 
 }
 
 
-/* ACCESSIBILITY */
+/* ==========================================
+   REDUCED MOTION
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
     }
 
