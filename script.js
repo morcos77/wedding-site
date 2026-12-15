@@ -1,22 +1,28 @@
 
-// =====================================
-// WEDDING DATE
-// =====================================
+// ==========================================
+// WEDDING DATE - FEBRUARY 27, 2027 AT 6 PM
+// ==========================================
 
-const weddingDate = new Date(2027, 1, 27, 11, 0, 0).getTime();
+const weddingDate = new Date(2027, 1, 27, 18, 0, 0).getTime();
 
 
-// =====================================
-// ENVELOPE OPENING ANIMATION
-// =====================================
+// ==========================================
+// INTRO AND ENVELOPE
+// ==========================================
 
 const intro = document.getElementById("intro");
 const envelopeScene = document.getElementById("envelopeScene");
+
 const openButton = document.getElementById("openInvitation");
 const skipButton = document.getElementById("skipIntro");
+
 const mainContent = document.getElementById("mainContent");
 
 let invitationOpened = false;
+let autoOpenTimer;
+
+
+// Open the invitation
 
 function openInvitation() {
 
@@ -24,53 +30,78 @@ function openInvitation() {
 
     invitationOpened = true;
 
+    // Cancel automatic opening if the guest clicks manually
+    clearTimeout(autoOpenTimer);
+
     // Start envelope animation
     envelopeScene.classList.add("opening");
 
     openButton.classList.add("button-hidden");
+    skipButton.classList.add("button-hidden");
 
-    // Reveal the main page after the letter animation
+    document.querySelector(".auto-open-text").classList.add("button-hidden");
+
+    // Show main website after the letter animation
     setTimeout(() => {
+
         intro.classList.add("intro-hidden");
         mainContent.classList.add("main-visible");
-    }, 3800);
 
-    // Remove intro completely
+    }, 4200);
+
+    // Completely remove intro
     setTimeout(() => {
+
         intro.style.display = "none";
-    }, 5000);
+
+    }, 5500);
+
 }
 
+
+// Manual opening
+
 openButton.addEventListener("click", openInvitation);
+
+
+// Skip animation
+
 skipButton.addEventListener("click", () => {
+
+    if (invitationOpened) return;
+
+    invitationOpened = true;
+
+    clearTimeout(autoOpenTimer);
+
     intro.classList.add("intro-hidden");
     mainContent.classList.add("main-visible");
 
     setTimeout(() => {
-        intro.style.display = "none";
-    }, 1200);
 
-    invitationOpened = true;
+        intro.style.display = "none";
+
+    }, 1300);
+
 });
 
 
-// Automatically start the envelope animation shortly after loading
+// Automatic opening after 10 seconds
+
 window.addEventListener("load", () => {
 
-    setTimeout(() => {
+    autoOpenTimer = setTimeout(() => {
 
-        if (!invitationOpened) {
-            openInvitation();
-        }
+        openInvitation();
 
-    }, 1200);
+    }, 10000);
 
 });
 
 
-// =====================================
+// ==========================================
 // COUNTDOWN
-// =====================================
+// ==========================================
 
 function updateCountdown() {
 
@@ -88,7 +119,9 @@ function updateCountdown() {
 
     }
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
 
     const hours = Math.floor(
         (distance % (1000 * 60 * 60 * 24)) /
@@ -125,15 +158,17 @@ function updateCountdown() {
             <span>Seconds</span>
         </div>
     `;
+
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
 
-// =====================================
-// QR CODE POPUP
-// =====================================
+// ==========================================
+// QR CODE
+// ==========================================
 
 function openQR() {
 
@@ -148,7 +183,8 @@ function closeQR() {
 }
 
 
-// Close QR popup by clicking outside
+// Close by clicking outside
+
 document.getElementById("qr-popup").addEventListener("click", function(event) {
 
     if (event.target === this) {
@@ -158,7 +194,8 @@ document.getElementById("qr-popup").addEventListener("click", function(event) {
 });
 
 
-// Close QR popup with ESC key
+// Close using ESC
+
 document.addEventListener("keydown", function(event) {
 
     if (event.key === "Escape") {
