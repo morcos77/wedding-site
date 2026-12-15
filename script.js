@@ -1,6 +1,20 @@
-// ===============================
-// OPEN INVITATION
-// ===============================
+
+// =====================================
+// WEDDING DATE
+// =====================================
+
+const weddingDate = new Date(2027, 1, 27, 11, 0, 0).getTime();
+
+
+// =====================================
+// ENVELOPE OPENING ANIMATION
+// =====================================
+
+const intro = document.getElementById("intro");
+const envelopeScene = document.getElementById("envelopeScene");
+const openButton = document.getElementById("openInvitation");
+const skipButton = document.getElementById("skipIntro");
+const mainContent = document.getElementById("mainContent");
 
 let invitationOpened = false;
 
@@ -8,265 +22,147 @@ function openInvitation() {
 
     if (invitationOpened) return;
 
-    const screen = document.getElementById("envelope-screen");
-    const envelope = document.querySelector(".envelope");
-    const website = document.getElementById("website");
-
-    if (!screen || !envelope || !website) {
-        console.error("Envelope elements not found.");
-        return;
-    }
-
     invitationOpened = true;
 
     // Start envelope animation
-    envelope.classList.add("open");
+    envelopeScene.classList.add("opening");
 
-    // Hide envelope and show website
+    openButton.classList.add("button-hidden");
+
+    // Reveal the main page after the letter animation
     setTimeout(() => {
+        intro.classList.add("intro-hidden");
+        mainContent.classList.add("main-visible");
+    }, 3800);
 
-        screen.classList.add("hide");
-        website.classList.add("show");
-        document.body.classList.remove("locked");
-
-        if (typeof startConfetti === "function") {
-            startConfetti();
-        }
-
-    }, 1500);
+    // Remove intro completely
+    setTimeout(() => {
+        intro.style.display = "none";
+    }, 5000);
 }
 
+openButton.addEventListener("click", openInvitation);
+skipButton.addEventListener("click", () => {
+    intro.classList.add("intro-hidden");
+    mainContent.classList.add("main-visible");
 
-// ===============================
-// MAKE ENVELOPE WORK ON MOBILE
-// ===============================
+    setTimeout(() => {
+        intro.style.display = "none";
+    }, 1200);
 
-document.addEventListener("DOMContentLoaded", () => {
+    invitationOpened = true;
+});
 
-    const envelopeWrap = document.querySelector(".envelope-wrap");
 
-    if (envelopeWrap) {
+// Automatically start the envelope animation shortly after loading
+window.addEventListener("load", () => {
 
-        envelopeWrap.addEventListener("pointerup", (event) => {
-            event.preventDefault();
+    setTimeout(() => {
+
+        if (!invitationOpened) {
             openInvitation();
-        });
+        }
 
-    }
+    }, 1200);
 
 });
 
 
-// ===============================
+// =====================================
 // COUNTDOWN
-// ===============================
+// =====================================
 
-const wedding =
-    new Date("February 27, 2027 11:00:00").getTime();
+function updateCountdown() {
 
-function countdown() {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
 
-    const distance = wedding - Date.now();
+    const countdownEl = document.getElementById("countdown");
 
-    if (distance <= 0) return;
+    if (!countdownEl) return;
 
-    const days =
-        Math.floor(distance / 86400000);
+    if (distance <= 0) {
 
-    const hours =
-        Math.floor(
-            (distance % 86400000) / 3600000
-        );
+        countdownEl.innerHTML = "❤️ Today is our special day! ❤️";
+        return;
 
-    const minutes =
-        Math.floor(
-            (distance % 3600000) / 60000
-        );
+    }
 
-    const daysElement = document.getElementById("days");
-    const hoursElement = document.getElementById("hours");
-    const minutesElement = document.getElementById("minutes");
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
 
-    if (daysElement)
-        daysElement.textContent = String(days).padStart(2, "0");
+    const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
 
-    if (hoursElement)
-        hoursElement.textContent = String(hours).padStart(2, "0");
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
 
-    if (minutesElement)
-        minutesElement.textContent = String(minutes).padStart(2, "0");
+    const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+    );
+
+    countdownEl.innerHTML = `
+        <div class="time-unit">
+            <strong>${days}</strong>
+            <span>Days</span>
+        </div>
+
+        <div class="time-unit">
+            <strong>${hours}</strong>
+            <span>Hours</span>
+        </div>
+
+        <div class="time-unit">
+            <strong>${minutes}</strong>
+            <span>Minutes</span>
+        </div>
+
+        <div class="time-unit">
+            <strong>${seconds}</strong>
+            <span>Seconds</span>
+        </div>
+    `;
 }
 
-countdown();
-setInterval(countdown, 60000);
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 
-// ===============================
-// CONFETTI
-// ===============================
-
-function startConfetti() {
-
-    if (typeof confetti === "undefined") return;
-
-    confetti({
-        particleCount: 100,
-        spread: 80,
-        origin: { y: 0.6 }
-    });
-}
-
-function celebrate() {
-
-    if (typeof confetti === "undefined") return;
-
-    confetti({
-        particleCount: 180,
-        spread: 120,
-        origin: { y: 0.6 }
-    });
-}
-
-
-// ===============================
-// QR
-// ===============================
+// =====================================
+// QR CODE POPUP
+// =====================================
 
 function openQR() {
 
-    const popup = document.getElementById("qr-popup");
+    document.getElementById("qr-popup").style.display = "flex";
 
-    if (!popup) return;
-
-    popup.classList.add("active");
-    startConfetti();
 }
 
 function closeQR() {
 
-    const popup = document.getElementById("qr-popup");
+    document.getElementById("qr-popup").style.display = "none";
 
-    if (!popup) return;
-
-    popup.classList.remove("active");
 }
 
 
-// ===============================
-// SHARE
-// ===============================
+// Close QR popup by clicking outside
+document.getElementById("qr-popup").addEventListener("click", function(event) {
 
-async function shareWedding() {
-
-    const data = {
-        title: "M ♡ E | Our Wedding",
-        text: "Join us on 27 February 2027 ❤️",
-        url: window.location.href
-    };
-
-    if (navigator.share) {
-
-        try {
-            await navigator.share(data);
-        } catch (error) {}
-
-        return;
+    if (event.target === this) {
+        closeQR();
     }
-
-    try {
-
-        await navigator.clipboard.writeText(window.location.href);
-        alert("Invitation link copied ❤️");
-
-    } catch (error) {
-
-        alert(window.location.href);
-    }
-}
-
-
-// ===============================
-// SCROLL REVEAL
-// ===============================
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const observer = new IntersectionObserver(
-
-        function(entries) {
-
-            entries.forEach(function(entry) {
-
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                }
-
-            });
-
-        },
-
-        { threshold: 0.15 }
-    );
-
-    document
-        .querySelectorAll(".reveal")
-        .forEach(function(element) {
-
-            observer.observe(element);
-
-        });
 
 });
 
 
-// ===============================
-// BACK TO TOP
-// ===============================
+// Close QR popup with ESC key
+document.addEventListener("keydown", function(event) {
 
-window.addEventListener("scroll", function() {
-
-    const button = document.getElementById("top");
-
-    if (!button) return;
-
-    button.classList.toggle(
-        "show",
-        window.scrollY > 500
-    );
+    if (event.key === "Escape") {
+        closeQR();
+    }
 
 });
-
-
-function topPage() {
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-}
-
-
-// ===============================
-// MUSIC
-// ===============================
-
-function toggleMusic() {
-
-    const music = document.getElementById("music");
-
-    if (!music || !music.src) {
-
-        alert(
-            "Add images/music.mp3 if you want background music."
-        );
-
-        return;
-    }
-
-    if (music.paused) {
-        music.play();
-    } else {
-        music.pause();
-    }
-}
