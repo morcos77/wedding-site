@@ -1,14 +1,12 @@
 
 // ==========================================
-// WEDDING DATE
-// FEBRUARY 27, 2027 - 6:00 PM
+// MORCOS & ELARIA WEDDING
+// FEBRUARY 27, 2027 - 6:00 PM EGYPT TIME
 // ==========================================
-
-const weddingDate = new Date(2027, 1, 27, 18, 0, 0).getTime();
 
 
 // ==========================================
-// INTRO ENVELOPE
+// ENVELOPE OPENING
 // ==========================================
 
 const intro = document.getElementById("intro");
@@ -41,18 +39,22 @@ function openInvitation() {
     document.querySelector(".auto-open-text")
         .classList.add("button-hidden");
 
+    // Show main website after envelope animation
+
     setTimeout(() => {
 
         intro.classList.add("intro-hidden");
         mainContent.classList.add("main-visible");
 
-    }, 4200);
+    }, 3500);
+
+    // Remove intro completely
 
     setTimeout(() => {
 
         intro.style.display = "none";
 
-    }, 5500);
+    }, 5000);
 
 }
 
@@ -62,7 +64,7 @@ function openInvitation() {
 openButton.addEventListener("click", openInvitation);
 
 
-// SKIP ANIMATION
+// SKIP INTRO
 
 skipButton.addEventListener("click", () => {
 
@@ -76,42 +78,53 @@ skipButton.addEventListener("click", () => {
     mainContent.classList.add("main-visible");
 
     setTimeout(() => {
+
         intro.style.display = "none";
-    }, 1300);
+
+    }, 1400);
 
 });
 
 
 // AUTOMATIC OPENING AFTER 10 SECONDS
 
-window.addEventListener("load", () => {
+autoOpenTimer = setTimeout(() => {
 
-    autoOpenTimer = setTimeout(() => {
-        openInvitation();
-    }, 10000);
+    openInvitation();
 
-});
+}, 10000);
 
 
 // ==========================================
 // COUNTDOWN
+// EGYPT TIME: UTC+02:00
 // ==========================================
+
+const weddingDate = new Date(
+    "2027-02-27T18:00:00+02:00"
+).getTime();
+
 
 function updateCountdown() {
 
-    const now = new Date().getTime();
+    const now = Date.now();
+
     const distance = weddingDate - now;
 
     const countdownEl = document.getElementById("countdown");
 
     if (!countdownEl) return;
 
+
     if (distance <= 0) {
 
-        countdownEl.innerHTML = "❤️ Today is our special day! ❤️";
+        countdownEl.innerHTML =
+            "❤️ Today is our special day! ❤️";
+
         return;
 
     }
+
 
     const days = Math.floor(
         distance / (1000 * 60 * 60 * 24)
@@ -131,7 +144,9 @@ function updateCountdown() {
         (distance % (1000 * 60)) / 1000
     );
 
+
     countdownEl.innerHTML = `
+
         <div class="time-unit">
             <strong>${days}</strong>
             <span>Days</span>
@@ -151,9 +166,11 @@ function updateCountdown() {
             <strong>${seconds}</strong>
             <span>Seconds</span>
         </div>
+
     `;
 
 }
+
 
 updateCountdown();
 
@@ -170,6 +187,7 @@ function openQR() {
 
 }
 
+
 function closeQR() {
 
     document.getElementById("qr-popup").style.display = "none";
@@ -179,13 +197,18 @@ function closeQR() {
 
 // CLOSE QR BY CLICKING OUTSIDE
 
-document.getElementById("qr-popup").addEventListener("click", function(event) {
+document.getElementById("qr-popup").addEventListener(
+    "click",
+    function(event) {
 
-    if (event.target === this) {
-        closeQR();
+        if (event.target === this) {
+
+            closeQR();
+
+        }
+
     }
-
-});
+);
 
 
 // CLOSE QR WITH ESC KEY
@@ -193,7 +216,10 @@ document.getElementById("qr-popup").addEventListener("click", function(event) {
 document.addEventListener("keydown", function(event) {
 
     if (event.key === "Escape") {
+
         closeQR();
+
     }
 
 });
+
