@@ -1,25 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fcf6ff">
-    <title>Morcos & Elaria | Wedding Invitation</title>
+    <meta name="description" content="Wedding invitation of Morcos and Elaria, February 27, 2027.">
+    <title>Morcos &amp; Elaria | Wedding Invitation</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- =================================
-         OPENING ENVELOPE
-    ================================== -->
-
+    <!-- OPENING ENVELOPE -->
     <div id="intro" class="intro">
-
         <div class="intro-glow"></div>
 
-        <div class="intro-decorations">
+        <div class="intro-decorations" aria-hidden="true">
             <img src="images/gif_flower_1.gif" class="intro-flower flower-left" alt="">
             <img src="images/gif_flower_2.gif" class="intro-flower flower-right" alt="">
             <img src="images/gif_butterfly_1.gif" class="intro-butterfly butterfly-one" alt="">
@@ -28,17 +23,12 @@
         </div>
 
         <div class="intro-content">
-
             <p class="intro-small">A SPECIAL INVITATION</p>
 
             <div class="envelope-scene" id="envelopeScene">
-
                 <div class="envelope-shadow"></div>
-
                 <div class="envelope">
-
                     <div class="envelope-back"></div>
-
                     <div class="letter">
                         <div class="letter-content">
                             <div class="letter-heart">♥</div>
@@ -48,251 +38,114 @@
                             <p>27 · 02 · 2027</p>
                         </div>
                     </div>
-
                     <div class="envelope-front"></div>
                     <div class="envelope-flap"></div>
                     <div class="envelope-seal">♥</div>
-
                 </div>
             </div>
 
-            <h1 class="intro-names">Morcos <span>&</span> Elaria</h1>
+            <h1 class="intro-names">Morcos <span>&amp;</span> Elaria</h1>
             <p class="intro-message">A beautiful journey begins...</p>
 
-            <button id="openInvitation" class="open-invitation">
+            <button id="openInvitation" class="open-invitation" type="button">
                 Open Your Invitation ♥
             </button>
-
-            <p class="auto-open-text">
-                Your invitation will open automatically in 10 seconds
-            </p>
-
-            <button id="skipIntro" class="skip-intro">
-                Skip animation
-            </button>
-
+            <p class="auto-open-text">Your invitation will open automatically in 10 seconds</p>
+            <button id="skipIntro" class="skip-intro" type="button">Skip animation</button>
         </div>
     </div>
 
-
-    <!-- =================================
-         MAIN WEBSITE
-    ================================== -->
-
+    <!-- MAIN WEBSITE -->
     <main id="mainContent" class="main-content">
 
-        <!-- FLOATING DECORATIONS OVER THE WHOLE PAGE -->
-
+        <!-- FLOATING GIF DECORATIONS -->
         <div class="page-decorations" aria-hidden="true">
-
-            <img src="images/gif_flower_1.gif"
-                 class="flying flower-one" alt="">
-
-            <img src="images/gif_flower_2.gif"
-                 class="flying flower-two" alt="">
-
-            <img src="images/gif_butterfly_1.gif"
-                 class="flying butterfly-one" alt="">
-
-            <img src="images/gif_butterfly_2.gif"
-                 class="flying butterfly-two" alt="">
-
-            <img src="images/gif_butterflys.gif"
-                 class="flying butterfly-three" alt="">
-
+            <img src="images/gif_flower_1.gif" class="flying flower-one" alt="">
+            <img src="images/gif_flower_2.gif" class="flying flower-two" alt="">
+            <img src="images/gif_butterfly_1.gif" class="flying butterfly-one" alt="">
+            <img src="images/gif_butterfly_2.gif" class="flying butterfly-two" alt="">
+            <img src="images/gif_butterflys.gif" class="flying butterfly-three" alt="">
         </div>
 
-
-        <!-- =================================
-             MAIN PHOTO
-        ================================== -->
-
+        <!-- MAIN PHOTO -->
         <section class="hero">
-
-            <img src="images/main.jpeg"
-                 class="hero-bg"
-                 alt="Morcos and Elaria Wedding">
-
+            <img src="images/main.jpeg" class="hero-bg" alt="Morcos and Elaria">
             <div class="hero-overlay"></div>
 
             <div class="hero-content">
-
-                <p class="welcome-text">
-                    WE ARE GETTING MARRIED
-                </p>
-
+                <p class="welcome-text">WE ARE GETTING MARRIED</p>
                 <img src="images/nameanddate.png"
                      class="names-date-image"
                      alt="Morcos and Elaria - February 27, 2027">
-
                 <div class="hero-divider">♥</div>
-
-                <p class="countdown-title">
-                    COUNTING DOWN TO OUR SPECIAL DAY
-                </p>
-
-                <div class="countdown" id="countdown">
-                    Loading...
-                </div>
-
-                <button class="qr-button" onclick="openQR()">
-                    View QR Code
-                </button>
-
+                <p class="countdown-title">COUNTING DOWN TO OUR SPECIAL DAY</p>
+                <div class="countdown" id="countdown" aria-live="polite">Loading...</div>
+                <button class="qr-button" id="openQrButton" type="button">View QR Code</button>
             </div>
-
         </section>
 
-
-        <!-- =================================
-             ARABIC INVITATION
-        ================================== -->
-
+        <!-- ARABIC INVITATION -->
         <section class="section">
-
             <div class="card arabic-invitation" dir="rtl">
-
                 <div class="arabic-decoration">❦</div>
-
-                <h2 class="arabic-verse">
-                    «الذي جمعه الله لا يفرقه إنسان» ❤️
-                </h2>
-
+                <h2 class="arabic-verse">«الذي جمعه الله لا يفرقه إنسان» ❤️</h2>
                 <div class="arabic-divider">✦ ♥ ✦</div>
+                <p>بكل الحب والفرح، نتشرف بدعوتكم لحضور صلاة سر الإكليل المقدس</p>
+                <p>وجودكم ومشاركتكم فرحتنا بركة كبيرة لينا، وننتظر صلواتكم ومحبتكم.</p>
+                <p class="arabic-prayer">صلّوا من أجلنا لكي يبارك الرب حياتنا ويجعل بيتنا عامرًا بالمحبة والسلام. 🙏</p>
+                <div class="arabic-signature">بكل الحب،<br>Morcos &amp; Elaria</div>
+                <div class="arabic-decoration bottom-decoration">❦</div>
+            </div>
 
-                <p>
-                    بكل الحب والفرح، نتشرف بدعوتكم لحضور صلاة
-                    سر الإكليل المقدس
+            <!-- CEREMONY -->
+            <div class="card event-card">
+                <div class="card-icon">⛪</div>
+                <h2>The Ceremony</h2>
+                <p>St. John Church</p>
+                <p class="event-date">February 27, 2027 · 6:00 PM</p>
+                <a href="https://www.google.com/maps/place/%D9%83%D9%86%D9%8A%D8%B3%D8%A9+%D8%A7%D9%84%D8%A3%D9%86%D8%AC%D9%8A%D9%84%D9%89+%D9%85%D8%A7%D8%B1+%D9%8A%D9%88%D8%AD%D9%86%D8%A7+%D8%A7%D9%84%D8%AD%D8%A8%D9%8A%D8%A8+%D8%A8%D8%A8%D9%86%D9%87%D8%A7+%D8%A5%D9%8A%D8%A8%D8%A7%D8%B1%D8%B4%D9%8A%D8%A9+%D8%A8%D9%86%D9%87%D8%A7+%D9%88+%D9%82%D9%88%D9%8A%D8%B3%D9%86%D8%A7+%D9%88+%D8%AA%D9%88%D8%A7%D8%A8%D8%B9%D9%87%D8%A7%E2%80%AD/@30.4697317,31.1785743,17z/data=!3m1!4b1!4m6!3m5!1s0x14f7df50954276a3:0xf0d354aca1b7bed0!8m2!3d30.4697317!4d31.1811492!16s%2Fg%2F11b75qnzfp?entry=ttu"
+                   target="_blank" rel="noopener noreferrer" class="map-link">📍 View on Maps</a>
+            </div>
+
+            <!-- MESSAGES AND PHOTO/VIDEO UPLOAD -->
+            <div class="card upload-card">
+                <div class="card-icon">💌</div>
+                <h2>Messages, Photos &amp; Videos</h2>
+                <p class="upload-intro">
+                    Your wishes mean a lot to us. Leave us a message and share your favourite
+                    photos and videos from our special day.
                 </p>
 
-                <p>
-                    وجودكم ومشاركتكم فرحتنا بركة كبيرة لينا،
-                    وننتظر صلواتكم ومحبتكم.
-                </p>
-
-                <p class="arabic-prayer">
-                    صلّوا من أجلنا لكي يبارك الرب حياتنا
-                    ويجعل بيتنا عامرًا بالمحبة والسلام. 🙏
-                </p>
-
-                <div class="arabic-signature">
-                    بكل الحب،<br>
-                    Morcos & Elaria
+                <div id="uploadSetupNotice" class="setup-notice">
+                    The message and upload area will be available after the Google Drive connection is configured.
                 </div>
 
-                <div class="arabic-decoration bottom-decoration">❦</div>
-
+                <iframe
+                    id="guestUploadFrame"
+                    class="guest-upload-frame"
+                    title="Send a message or upload wedding photos and videos"
+                    loading="lazy"
+                    hidden>
+                </iframe>
             </div>
-
-
-            <!-- =================================
-                 CEREMONY
-            ================================== -->
-
-            <div class="card event-card">
-
-                <div class="card-icon">⛪</div>
-
-                <h2>The Ceremony</h2>
-
-                <p>St. John Church</p>
-
-                <p class="event-date">
-                    February 27, 2027 · 6:00 PM
-                </p>
-
-                <a href="https://www.google.com/maps/place/%D9%83%D9%86%D9%8A%D8%B3%D8%A9+%D8%A7%D9%84%D8%A3%D9%86%D8%AC%D9%8A%D9%84%D9%89+%D9%85%D8%A7%D8%B1+%D9%8A%D9%88%D8%AD%D9%86%D8%A7+%D8%A7%D9%84%D8%AD%D8%A8%D9%8A%D8%A8+%D8%A8%D8%A8%D9%86%D9%87%D8%A7+%D8%A5%D9%8A%D8%A8%D8%A7%D8%B1%D8%B4%D9%8A%D8%A9+%D8%A8%D9%86%D9%87%D8%A7+%D9%88+%D9%82%D9%88%D9%8A%D8%B3%D9%86%D8%A7+%D9%88+%D8%AA%D9%88%D8%A7%D8%A8%D8%B9%D9%87%D8%A7%E2%80%AD/@30.4697317,31.1785743,17z/data=!3m1!4b1!4m6!3m5!1s0x14f7df50954276a3:0xf0d354aca1b7bed0!8m2!3d30.4697317!4d31.1811492!16s%2Fg%2F11b75qnzfp?entry=ttu"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="map-link">
-                    📍 View on Maps
-                </a>
-
-            </div>
-
-
-            <!-- =================================
-                 PRIVATE MESSAGE
-            ================================== -->
-
-            <div class="card event-card">
-
-                <div class="card-icon">💌</div>
-
-                <h2>Private Message</h2>
-
-                <textarea
-                    id="guestMessage"
-                    placeholder="Write a sweet message for us..."
-                    class="input-field"></textarea>
-
-                <button class="submit-btn" type="button">
-                    Send Message
-                </button>
-
-            </div>
-
-
-            <!-- =================================
-                 UPLOAD IMAGE
-            ================================== -->
-
-            <div class="card event-card">
-
-                <div class="card-icon">📸</div>
-
-                <h2>Upload Image</h2>
-
-                <input type="file"
-                       class="input-field"
-                       accept="image/*">
-
-                <button class="submit-btn" type="button">
-                    Upload
-                </button>
-
-            </div>
-
         </section>
-
-
-        <!-- FOOTER -->
 
         <footer class="footer">
-
             <p>Made with love</p>
-
             <h2>M <span>♥</span> E</h2>
-
             <p>February 27, 2027 · 6:00 PM</p>
-
         </footer>
-
     </main>
 
-
-    <!-- =================================
-         QR CODE POPUP
-    ================================== -->
-
-    <div id="qr-popup" class="qr-popup">
-
+    <!-- QR CODE POPUP -->
+    <div id="qr-popup" class="qr-popup" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
         <div class="qr-content">
-
-            <h2>Our Wedding QR Code ❤️</h2>
-
+            <h2 id="qrTitle">Our Wedding QR Code ❤️</h2>
             <img src="images/qr.png" alt="Wedding QR Code">
-
-            <button class="close-btn" onclick="closeQR()">
-                ✕ Close
-            </button>
-
+            <button class="close-btn" id="closeQrButton" type="button">✕ Close</button>
         </div>
-
     </div>
 
-
     <script src="script.js"></script>
-
 </body>
 </html>
